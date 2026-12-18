@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Dani · 7 días de esperanza</title>
+<style>
+:root{--rose:#f5dce2;--pink:#bd7d8e;--wine:#754653;--cream:#fffaf7;--gold:#c6a56a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--wine);background:radial-gradient(circle at top,#fff 0,#f9e9ec 42%,#eed5dc 100%);}
+main{max-width:760px;margin:auto;padding:34px 20px 50px;text-align:center}.eyebrow{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:#a66e7c}.ornament{color:var(--gold);font-size:25px;margin:12px}.hero{padding:20px 10px 25px}h1{font-size:clamp(34px,8vw,58px);font-weight:normal;line-height:1.05;margin:14px 0;color:#784b58}.subtitle{font-size:17px;line-height:1.6;max-width:520px;margin:0 auto;color:#8c626d}.hint{font:12px Arial,sans-serif;letter-spacing:1px;color:#a66e7c;margin:20px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:540px;margin:0 auto}.day{min-height:116px;border:1px solid #e6c7ce;border-radius:18px;background:linear-gradient(145deg,#fffaf8,#f4dfe4);color:#865765;box-shadow:0 7px 18px #9a65701a;cursor:pointer;padding:16px 10px;transition:.2s}.day:hover{transform:translateY(-3px);box-shadow:0 10px 22px #9a65702b}.num{display:block;font-size:35px;color:#b27d89}.label{display:block;font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;margin-top:7px}.day:last-child{grid-column:1/-1;background:linear-gradient(145deg,#fff9ed,#f3e5c9);border-color:#ddc99d}.footer{font:13px Arial,sans-serif;color:#a06e79;margin:28px auto 0;line-height:1.6}.modal{display:none;position:fixed;inset:0;background:#3e2630a8;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.paper{position:relative;max-width:480px;width:100%;background:var(--cream);border:1px solid #e6c9ce;border-radius:22px;padding:34px 27px 28px;box-shadow:0 20px 60px #32192355}.close{position:absolute;right:16px;top:12px;border:0;background:none;color:#946673;font-size:25px;cursor:pointer}.paper .date{font:11px Arial,sans-serif;letter-spacing:3px;color:#b27d89;text-transform:uppercase}.paper h2{font-size:29px;font-weight:normal;margin:13px 0;color:#784b58}.paper p{font-size:18px;line-height:1.65;color:#76545d}.verse{font-style:italic;color:#a0717b!important;font-size:14px!important;margin-top:20px}.heart{color:#c58b98;font-size:20px;margin-top:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.day:last-child{grid-column:auto}}
+</style></head>
+<body><main>
+<div class="hero"><div class="eyebrow">Una pequeña sorpresa para ti</div><div class="ornament">✧ ❄ ✧</div><h1>7 días para<br>volver a creer<br>en lo bonito</h1><p class="subtitle">Dani, abre una ventanita cada día. No tienes que tener todas las respuestas hoy. Solo recuerda que no estás sola y que todavía vienen cosas bonitas.</p><div class="ornament">❄</div></div>
+<div class="hint">TOCA CADA DÍA PARA DESCUBRIR TU MENSAJE</div>
+<div class="grid" id="days"></div>
+<p class="footer">Con cariño, para recordarte que mereces paz, esperanza y días más bonitos. ♡</p>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title"><div class="paper"><button class="close" aria-label="Cerrar" onclick="closeModal()">×</button><div class="date" id="date"></div><h2 id="title"></h2><p id="message"></p><p class="verse" id="verse"></p><div class="heart">♡</div></div></div>
+<script>
+const entries=[
+["18 de diciembre","Todo tiene su tiempo","No te desesperes porque las cosas no estén saliendo como esperabas. A veces atravesamos caminos que no entendemos, pero eso no significa que estemos perdidos. Ve paso a paso y confía: no todo tiene que resolverse hoy.","Eclesiastés 3:1 · Todo tiene su tiempo."],
+["19 de diciembre","No tienes que poder con todo","Permítete descansar. No tienes que resolver todos los problemas hoy ni ser fuerte a cada momento. También mereces que te cuiden, te escuchen y te den un poquito de calma.","Mateo 11:28 · Vengan a mí los que están cansados y agobiados, y yo les daré descanso."],
+["20 de diciembre","Fe y fortaleza para tu mamá","Hoy deseo de corazón que Dios acompañe a tu mamá, le dé fortaleza y la rodee de amor. Que ustedes encuentren calma y esperanza incluso en los días de incertidumbre.","Una oración por la salud, la fortaleza y la paz de tu familia."],
+["21 de diciembre","No pierdas tu esencia","No permitas que las situaciones difíciles apaguen esa persona que eres. Tus sueños siguen siendo importantes, tu felicidad también y todavía tienes muchas cosas bonitas por vivir.","Salmos 34:18 · Dios está cerca de los quebrantados de corazón."],
+["22 de diciembre","Dios sigue trabajando","Aunque hoy no veas respuestas, no significa que no haya esperanza. Hay procesos que toman tiempo. Haz lo que esté en tus manos y deja espacio para que Dios te sorprenda.","Salmos 46:1 · Dios es nuestro refugio y nuestra fortaleza."],
+["23 de diciembre","También mereces paz","Ojalá hoy puedas soltar un poquito las preocupaciones, respirar profundo y recordar que no todo depende de ti. Cuida tu corazón también. Mereces tranquilidad.","Filipenses 4:6-7 · Que la paz de Dios cuide tu corazón y tus pensamientos."],
+["24 de diciembre","Lo bonito también está por venir","Que esta Navidad te encuentre con el corazón lleno de esperanza. Que Dios bendiga tu hogar, a tu mamá y a tu familia. Que nunca te falten fuerzas para continuar ni motivos para sonreír. Un día a la vez: todavía vienen cosas bonitas.","Con cariño. Feliz Navidad. Que Dios te abrace y te dé mucha paz. ♡"]
+];
+const grid=document.getElementById('days');entries.forEach((e,i)=>{const b=document.createElement('button');b.className='day';b.innerHTML=`<span class="num">${18+i}</span><span class="label">Diciembre · abrir</span>`;b.addEventListener('click',()=>openDay(i));grid.appendChild(b)});
+function openDay(i){const e=entries[i];document.getElementById('date').textContent=e[0];document.getElementById('title').textContent=e[1];document.getElementById('message').textContent=e[2];document.getElementById('verse').textContent=e[3];document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script></body></html>
